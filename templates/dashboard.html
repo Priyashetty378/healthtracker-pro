@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — HealthTracker Pro</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body class="app-body">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <i class="fa-solid fa-heart-pulse"></i>
+      <span>HealthTracker</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="nav-item active" onclick="showTab('overview')" id="tab-overview">
+        <i class="fa-solid fa-gauge-high"></i> Overview
+      </a>
+      <a class="nav-item" onclick="showTab('logs')" id="tab-logs">
+        <i class="fa-solid fa-clipboard-list"></i> Health Logs
+      </a>
+      <a class="nav-item" onclick="showTab('goals')" id="tab-goals">
+        <i class="fa-solid fa-bullseye"></i> My Goals
+      </a>
+      <a class="nav-item" onclick="showTab('analytics')" id="tab-analytics">
+        <i class="fa-solid fa-chart-line"></i> Analytics
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-pill" id="userPill">
+        <i class="fa-solid fa-circle-user"></i>
+        <span id="sidebarUsername">User</span>
+      </div>
+      <button class="btn-logout" onclick="doLogout()">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── MAIN CONTENT ── -->
+  <main class="main-content">
+
+    <!-- OVERVIEW TAB -->
+    <section id="overviewTab" class="tab-section">
+      <div class="page-header">
+        <div>
+          <h1>Good <span id="greeting">morning</span>, <span id="headerName">there</span>! 👋</h1>
+          <p>Here's your health snapshot for this week.</p>
+        </div>
+        <button class="btn btn-primary" onclick="openLogModal()">
+          <i class="fa-solid fa-plus"></i> Log Today
+        </button>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fa-solid fa-person-walking"></i></div>
+          <div class="stat-info">
+            <span class="stat-value" id="statSteps">—</span>
+            <span class="stat-label">Total Steps (7d)</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class="fa-solid fa-weight-scale"></i></div>
+          <div class="stat-info">
+            <span class="stat-value" id="statWeight">—</span>
+            <span class="stat-label">Avg Weight (kg)</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon purple"><i class="fa-solid fa-moon"></i></div>
+          <div class="stat-info">
+            <span class="stat-value" id="statSleep">—</span>
+            <span class="stat-label">Avg Sleep (hrs)</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange"><i class="fa-solid fa-droplet"></i></div>
+          <div class="stat-info">
+            <span class="stat-value" id="statWater">—</span>
+            <span class="stat-label">Avg Water (ml)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="charts-row">
+        <div class="chart-card">
+          <h3><i class="fa-solid fa-person-walking"></i> Steps Trend (7 Days)</h3>
+          <canvas id="stepsChart" height="180"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3><i class="fa-solid fa-face-smile"></i> Mood Distribution</h3>
+          <canvas id="moodChart" height="180"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGS TAB -->
+    <section id="logsTab" class="tab-section hidden">
+      <div class="page-header">
+        <div>
+          <h1>Health Logs</h1>
+          <p>Your last 30 days of health data</p>
+        </div>
+        <button class="btn btn-primary" onclick="openLogModal()">
+          <i class="fa-solid fa-plus"></i> Add Log
+        </button>
+      </div>
+      <div class="card">
+        <table class="data-table" id="logsTable">
+          <thead>
+            <tr>
+              <th>Date</th><th>Weight (kg)</th><th>Calories</th>
+              <th>Water (ml)</th><th>Steps</th><th>Sleep (h)</th>
+              <th>Mood</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="logsBody">
+            <tr><td colspan="8" class="empty-row">No logs yet. Add your first entry!</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- GOALS TAB -->
+    <section id="goalsTab" class="tab-section hidden">
+      <div class="page-header">
+        <div>
+          <h1>My Goals</h1>
+          <p>Set targets and track your progress</p>
+        </div>
+        <button class="btn btn-primary" onclick="openGoalModal()">
+          <i class="fa-solid fa-plus"></i> New Goal
+        </button>
+      </div>
+      <div class="goals-grid" id="goalsGrid">
+        <div class="empty-state">
+          <i class="fa-solid fa-bullseye"></i>
+          <p>No goals yet. Set your first health goal!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYTICS TAB -->
+    <section id="analyticsTab" class="tab-section hidden">
+      <div class="page-header">
+        <div><h1>Analytics</h1><p>Detailed insights from your health data</p></div>
+      </div>
+      <div class="charts-row">
+        <div class="chart-card wide">
+          <h3><i class="fa-solid fa-weight-scale"></i> Weight Over Time</h3>
+          <canvas id="weightChart" height="160"></canvas>
+        </div>
+      </div>
+      <div class="charts-row">
+        <div class="chart-card">
+          <h3><i class="fa-solid fa-moon"></i> Sleep Hours</h3>
+          <canvas id="sleepChart" height="160"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3><i class="fa-solid fa-droplet"></i> Water Intake (ml)</h3>
+          <canvas id="waterChart" height="160"></canvas>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── LOG MODAL ── -->
+  <div id="logModal" class="modal hidden">
+    <div class="modal-box">
+      <button class="modal-close" onclick="hideModal('logModal')">✕</button>
+      <div class="modal-header">
+        <i class="fa-solid fa-clipboard-list"></i>
+        <h2 id="logModalTitle">Add Health Log</h2>
+      </div>
+      <div id="logError" class="alert alert-error hidden"></div>
+      <input type="hidden" id="logId"/>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="logDate"/>
+        </div>
+        <div class="form-group">
+          <label>Mood</label>
+          <select id="logMood">
+            <option value="">Select mood</option>
+            <option value="happy">😊 Happy</option>
+            <option value="neutral">😐 Neutral</option>
+            <option value="stressed">😰 Stressed</option>
+            <option value="tired">😴 Tired</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Weight (kg)</label>
+          <input type="number" id="logWeight" placeholder="68.5" step="0.1"/>
+        </div>
+        <div class="form-group">
+          <label>Calories</label>
+          <input type="number" id="logCalories" placeholder="2000"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Water (ml)</label>
+          <input type="number" id="logWater" placeholder="2000"/>
+        </div>
+        <div class="form-group">
+          <label>Steps</label>
+          <input type="number" id="logSteps" placeholder="8000"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Sleep (hours)</label>
+        <input type="number" id="logSleep" placeholder="7.5" step="0.5" min="0" max="24"/>
+      </div>
+      <div class="form-group">
+        <label>Notes</label>
+        <textarea id="logNotes" placeholder="How are you feeling? Any observations..." rows="2"></textarea>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="saveLog()">Save Log</button>
+    </div>
+  </div>
+
+  <!-- ── GOAL MODAL ── -->
+  <div id="goalModal" class="modal hidden">
+    <div class="modal-box">
+      <button class="modal-close" onclick="hideModal('goalModal')">✕</button>
+      <div class="modal-header">
+        <i class="fa-solid fa-bullseye"></i>
+        <h2>Set a New Goal</h2>
+      </div>
+      <div id="goalError" class="alert alert-error hidden"></div>
+      <div class="form-group">
+        <label>Goal Title</label>
+        <input type="text" id="goalTitle" placeholder="e.g., Walk 10,000 steps daily"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Type</label>
+          <select id="goalType">
+            <option value="">Select type</option>
+            <option value="steps">Steps</option>
+            <option value="weight">Weight (kg)</option>
+            <option value="water">Water (ml)</option>
+            <option value="sleep">Sleep (hrs)</option>
+            <option value="calories">Calories</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Target Value</label>
+          <input type="number" id="goalValue" placeholder="e.g., 10000"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Deadline (optional)</label>
+        <input type="date" id="goalDeadline"/>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="saveGoal()">Create Goal</button>
+    </div>
+  </div>
+
+  <!-- ── TOAST NOTIFICATION ── -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

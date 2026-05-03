@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HealthTracker Pro</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="landing-body">
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar">
+    <div class="nav-brand"><i class="fa-solid fa-heart-pulse"></i> HealthTracker Pro</div>
+    <div class="nav-links">
+      <button class="btn btn-outline" onclick="showModal('loginModal')">Login</button>
+      <button class="btn btn-primary" onclick="showModal('signupModal')">Get Started</button>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="badge">🚀 Your Personal Health AI Companion</span>
+      <h1>Track. Improve.<br/><span class="gradient-text">Transform.</span></h1>
+      <p>Monitor your weight, sleep, nutrition, steps, and mood all in one beautiful dashboard. Set goals, track trends, and become the healthiest version of you.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" onclick="showModal('signupModal')">
+          Start Free Today <i class="fa-solid fa-arrow-right"></i>
+        </button>
+        <button class="btn btn-ghost btn-lg" onclick="showModal('loginModal')">Already have an account?</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="dashboard-preview">
+        <div class="preview-card"><i class="fa-solid fa-weight-scale"></i><span>68.5 kg</span><small>Weight</small></div>
+        <div class="preview-card green"><i class="fa-solid fa-person-walking"></i><span>8,240</span><small>Steps Today</small></div>
+        <div class="preview-card blue"><i class="fa-solid fa-droplet"></i><span>2.1 L</span><small>Water</small></div>
+        <div class="preview-card purple"><i class="fa-solid fa-moon"></i><span>7.5 hrs</span><small>Sleep</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FEATURES ── -->
+  <section class="features">
+    <h2>Everything you need to stay healthy</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Smart Analytics</h3>
+        <p>Visual charts and weekly trends to keep you motivated and on track.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Goal Setting</h3>
+        <p>Set personal health goals with deadlines and mark them when achieved.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📝</div>
+        <h3>Daily Logs</h3>
+        <p>Log weight, calories, water, steps, sleep, mood with notes every day.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Secure & Private</h3>
+        <p>Your health data is encrypted and fully private — only you can see it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── LOGIN MODAL ── -->
+  <div id="loginModal" class="modal hidden">
+    <div class="modal-box">
+      <button class="modal-close" onclick="hideModal('loginModal')">✕</button>
+      <div class="modal-header">
+        <i class="fa-solid fa-heart-pulse"></i>
+        <h2>Welcome Back</h2>
+        <p>Log in to your HealthTracker account</p>
+      </div>
+      <div id="loginError" class="alert alert-error hidden"></div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="Your password" />
+      </div>
+      <button class="btn btn-primary btn-full" onclick="doLogin()">Login</button>
+      <p class="modal-switch">Don't have an account? <a onclick="switchModal('loginModal','signupModal')">Sign up</a></p>
+    </div>
+  </div>
+
+  <!-- ── SIGNUP MODAL ── -->
+  <div id="signupModal" class="modal hidden">
+    <div class="modal-box">
+      <button class="modal-close" onclick="hideModal('signupModal')">✕</button>
+      <div class="modal-header">
+        <i class="fa-solid fa-heart-pulse"></i>
+        <h2>Create Account</h2>
+        <p>Start your health journey today</p>
+      </div>
+      <div id="signupError" class="alert alert-error hidden"></div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="signupName" placeholder="Your name" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="signupEmail" placeholder="you@example.com" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Age</label>
+          <input type="number" id="signupAge" placeholder="25" min="10" max="100"/>
+        </div>
+        <div class="form-group">
+          <label>Gender</label>
+          <select id="signupGender">
+            <option value="">Select</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="signupPassword" placeholder="Min 6 characters" />
+      </div>
+      <button class="btn btn-primary btn-full" onclick="doSignup()">Create Account</button>
+      <p class="modal-switch">Already have an account? <a onclick="switchModal('signupModal','loginModal')">Login</a></p>
+    </div>
+  </div>
+
+  <script src="/static/js/auth.js"></script>
+</body>
+</html>
